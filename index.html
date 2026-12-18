@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나와 닮은 과일은? 🍓 과일 성향 테스트</title>
+    <meta
+      name="description"
+      content="10가지 일상 질문으로 알아보는 나의 16유형 과일 성향 테스트!"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="card" id="app-card">
+        <!-- 1. 시작 화면 -->
+        <section id="start-screen" class="screen active" aria-labelledby="start-title">
+          <div class="start-badge">🍊 16가지 과일 성향 테스트 🍓</div>
+          <div class="fruit-parade" aria-hidden="true">
+            <span class="float-item delay-1">🍎</span>
+            <span class="float-item delay-2">🍑</span>
+            <span class="float-item delay-3">🥭</span>
+            <span class="float-item delay-4">🫐</span>
+            <span class="float-item delay-5">🍋</span>
+          </div>
+          <h1 id="start-title" class="start-title">나와 닮은 과일은?</h1>
+          <p class="start-subtitle">10가지 질문으로 알아보는 나의 과일 유형</p>
+          <div class="start-preview-pills" aria-hidden="true">
+            <span>⏱️ 약 1분 소요</span>
+            <span>✨ 16가지 과일 결과</span>
+          </div>
+          <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+            검사 시작하기
+          </button>
+        </section>
+
+        <!-- 2. 질문 화면 -->
+        <section id="quiz-screen" class="screen" aria-live="polite">
+          <header class="quiz-header">
+            <button
+              type="button"
+              id="prev-btn"
+              class="btn-back"
+              aria-label="이전 질문으로 이동"
+            >
+              ← 이전
+            </button>
+            <div class="progress-meta">
+              <span id="progress-text" class="progress-text">1 / 10</span>
+            </div>
+          </header>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress-bar-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div id="question-container" class="question-container">
+            <span id="question-badge" class="question-badge">Q1</span>
+            <h2 id="question-text" class="question-text">질문 내용이 여기에 표시됩니다.</h2>
+            <div id="options-list" class="options-list" role="group" aria-label="질문 보기"></div>
+          </div>
+        </section>
+
+        <!-- 3. 로딩 화면 -->
+        <section id="loading-screen" class="screen" aria-live="polite">
+          <div class="loading-box">
+            <div class="loading-spinner" aria-hidden="true">
+              <span id="loading-emoji" class="loading-emoji">🍓</span>
+            </div>
+            <p class="loading-title">나와 닮은 과일을 찾는 중...</p>
+            <p class="loading-sub">상큼한 과즙을 톡톡 모으고 있어요!</p>
+          </div>
+        </section>
+
+        <!-- 4. 결과 화면 -->
+        <section id="result-screen" class="screen" aria-live="polite">
+          <div class="result-hero">
+            <span class="result-tag">MY FRUIT TYPE</span>
+            <div class="result-emoji-wrap" id="result-emoji-wrap">
+              <span id="result-emoji" class="result-emoji" role="img" aria-label="결과 과일">🥭</span>
+            </div>
+            <div class="result-title-row">
+              <span id="result-code" class="result-code">ENFP</span>
+              <h2 id="result-fruit" class="result-fruit">망고</h2>
+            </div>
+            <p id="result-nickname" class="result-nickname">상상력이 넘치는 열정 부자</p>
+          </div>
+
+          <div class="result-section result-desc-box">
+            <p id="result-description" class="result-description"></p>
+          </div>
+
+          <div class="result-section">
+            <h3 class="section-label">✨ 나의 상큼 포인트 3가지</h3>
+            <ul id="result-strengths" class="strength-list"></ul>
+          </div>
+
+          <div class="result-section caution-box">
+            <h3 class="section-label">🌱 살짝 조심할 점</h3>
+            <p id="result-caution" class="caution-text"></p>
+          </div>
+
+          <div class="chemistry-grid">
+            <div class="chemistry-card best">
+              <span class="chemistry-label">💖 찰떡궁합</span>
+              <div class="chemistry-fruit">
+                <span id="best-emoji" class="chemistry-emoji">🫐</span>
+                <span id="best-name" class="chemistry-name">블루베리</span>
+              </div>
+              <span id="best-type" class="chemistry-type">INFJ</span>
+            </div>
+            <div class="chemistry-card worst">
+              <span class="chemistry-label">⚡ 상극 과일</span>
+              <div class="chemistry-fruit">
+                <span id="worst-emoji" class="chemistry-emoji">🍎</span>
+                <span id="worst-name" class="chemistry-name">사과</span>
+              </div>
+              <span id="worst-type" class="chemistry-type">ISTJ</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="share-btn" class="btn btn-primary">
+              결과 공유하기
+            </button>
+            <button type="button" id="retry-btn" class="btn btn-secondary">
+              다시 하기
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      클립보드에 결과가 복사되었어요!
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
